@@ -25,13 +25,17 @@ examples of each step, assuming vX.Y.Z is being cut.
   - One way to check this is `git log $(git describe --tags --abbrev=0 upstream/release-X.Y)..upstream/release-X.Y --oneline`, if it shows any commits then a patch release is needed.
   - If a Crossplane Runtime patch is needed, cut a Crossplane Runtime patch and consume it from Crossplane:
     - [ ] **[In Crossplane Runtime]**:
-      - [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into the `release-X.Y` branch
-        - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+      - [ ] Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+        - [ ] Security/critical dependency update PRs
+          - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+        - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard-runtime] and run the [Renovate workflow][renovate-workflow-runtime] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
       - [ ] Run the [Tag workflow][tag-workflow-runtime] on the `release-X.Y` branch with the proper release version, `vX.Y.Z`. Message suggested, but not required: `Release vX.Y.Z`.
       - [ ] Published a [new release][new runtime release] for the tagged version, with the same name as the version, taking care of generating the changes list selecting as "Previous tag" `vX.Y.<Z-1>`, so the previous patch release for the same minor (or `vX.Y.0` for the first patch).
     - [ ] **[In Core Crossplane]:** (On the **Release** Branch) Open and merge a PR updating the Crossplane Runtime dependency to `vX.Y.Z`.
-- [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into the `release-X.Y` branch
-  - https://github.com/crossplane/crossplane/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+- [ ] Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+  - [ ] Security/critical dependency update PRs
+    - https://github.com/crossplane/crossplane/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
 - [ ] Run the [Tag workflow][tag-workflow] on the `release-X.Y` branch with the proper release version, `vX.Y.Z`. Message suggested, but not required: `Release vX.Y.Z`.
 - [ ] Run the [CI workflow][ci-workflow] on the release branch and verified that the tagged build version exists on the [releases.crossplane.io] `build` channel, e.g. `build/release-X.Y/vX.Y.Z/...` should contain all the relevant binaries.
 - [ ] Confirm the full set of patch versions that will be released and promote them from lowest to highest, so the **highest** version is the **last** to be promoted (e.g. `v1.12.2` should be promoted after `v1.11.3`), in order to avoid the promote workflow overwriting the latest patch release.
@@ -58,4 +62,8 @@ examples of each step, assuming vX.Y.Z is being cut.
 [tag-workflow]: https://github.com/crossplane/crossplane/actions/workflows/tag.yml
 [tag-workflow-runtime]: https://github.com/crossplane/crossplane-runtime/actions/workflows/tag.yml
 [new runtime release]: https://github.com/crossplane/crossplane-runtime/releases/new
+[renovate-dashboard]: https://github.com/crossplane/crossplane/issues/5574
+[renovate-dashboard-runtime]: https://github.com/crossplane/crossplane-runtime/issues/710
+[renovate-workflow]: https://github.com/crossplane/crossplane/actions/workflows/renovate.yml
+[renovate-workflow-runtime]: https://github.com/crossplane/crossplane-runtime/actions/workflows/renovate.yml
 [#5420]: https://github.com/crossplane/crossplane/issues/5420#issuecomment-2318294855

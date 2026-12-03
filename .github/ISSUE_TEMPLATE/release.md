@@ -25,15 +25,19 @@ examples of each step, assuming release vX.Y.0 is being cut.
 
 - [ ] Determine if any patch releases are needed in addition to this main release and open a [new patch release issue][new-patch-release-issue] for each.
 - [ ] **[In Crossplane Runtime]**: Prepared the release branch `release-X.Y`:
-  - [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into `main`
-    - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] Confirm that all critical Renovate PRs are merged into `main`:
+    - [ ] Security/critical dependency update PRs
+      - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+    - [ ] The `lock file maintenance (main)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard-runtime] and run the [Renovate workflow][renovate-workflow-runtime] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
   - [ ] Created the release branch using the [GitHub UI][create-branch].
   - [ ] (On the **Main** Branch) Created and merged a PR to add the new release branch to the `baseBranches` list in `.github/renovate-base.json5`.
   - [ ] (On the **Main** Branch) Run the [Tag workflow][tag-workflow-runtime] with the release candidate tag for the next release `vX.Y+1.0-rc.0`. Message suggested, but not required: `Release candidate vX.Y+1.0-rc.0`.
   - [ ] (On the **Release** Branch) Run the [Tag workflow][tag-workflow-runtime] with the release candidate tag for the next release `vX.Y.0-rc.1` (assuming the latest rc tag for `vX.Y.0` is `vX.Y.0-rc.0`). Message suggested, but not required: `Release candidate vX.Y.0-rc.1`.
 - [ ] **[In Core Crossplane]:** Prepared the release branch `release-X.Y`:
-  - [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into `main`
-    - https://github.com/crossplane/crossplane/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] Confirm that all critical Renovate PRs are merged into `main`:
+    - [ ] Security/critical dependency update PRs
+      - https://github.com/crossplane/crossplane/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+    - [ ] The `lock file maintenance (main)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
   - [ ] Created the release branch using the [GitHub UI][create-branch].
   - [ ] (On the **Main** Branch) created and merged a PR bumping the Crossplane Runtime dependency to the release candidate tag on main, `vX.Y+1.0-rc.0`.
   - [ ] (On the **Release** Branch) created and merged a PR bumping the Crossplane Runtime dependency to the release candidate tag on the release branch, `vX.Y.0-rc.1`.
@@ -58,14 +62,18 @@ examples of each step, assuming release vX.Y.0 is being cut.
 - [ ] Checked that the [GitHub milestone] for this release only contains closed issues.
 - [ ] Cut a Crossplane Runtime version and consume it from Crossplane.
   - [ ] **[In Crossplane Runtime]**:
-    - [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into `release-X.Y`:
-      - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+    - [ ] Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+      - [ ] Security/critical dependency update PRs
+        - https://github.com/crossplane/crossplane-runtime/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+      - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard-runtime] and run the [Renovate workflow][renovate-workflow-runtime] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
     - [ ] Run the [Tag workflow][tag-workflow-runtime] on the `release-X.Y` branch with the proper release version, `vX.Y.0`. Message suggested, but not required: `Release vX.Y.0`.
     - [ ] Published a [new release][new runtime release] for the tagged version, with the same name as the version, taking care of generating the changes list selecting as "Previous tag" `vX.<Y-1>.0`, so the first of the releases for the previous minor.
     - [ ] Update the `baseBranches` list in `.github/renovate-base.json5` on `main`, removing the now old unsupported release.
   - [ ] **[In Core Crossplane]:** (On the **Release** Branch) Update the Crossplane Runtime dependency to `vX.Y.0`.
-- [ ] (On the **Release** Branch) Confirm that all security/critical dependency update PRs from Renovate are merged into `release-X.Y`:
+- [ ] (On the **Release** Branch) Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+  - [ ] Security/critical dependency update PRs
     - https://github.com/crossplane/crossplane/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
 - [ ] (On the **Release** Branch) Run the [Tag workflow][tag-workflow] with the proper release version, `vX.Y.0`. Message suggested, but not required: `Release vX.Y.0`.
 - [ ] (On the **Release** Branch) Run the [CI workflow][ci-workflow] and verified that the tagged build version exists on the [releases.crossplane.io] `build` channel, e.g. `build/release-X.Y/vX.Y.0/...` should contain all the relevant binaries.
 - [ ] (On the **Release** Branch) Run the [Promote workflow][promote-workflow] with channel `stable` and verified that the tagged build version exists on the [releases.crossplane.io] `stable` channel at `stable/vX.Y.0/...`.
@@ -107,5 +115,9 @@ examples of each step, assuming release vX.Y.0 is being cut.
 [releases.crossplane.io]: https://releases.crossplane.io
 [tag-workflow-runtime]: https://github.com/crossplane/crossplane-runtime/actions/workflows/tag.yml
 [tag-workflow]: https://github.com/crossplane/crossplane/actions/workflows/tag.yml
+[renovate-dashboard]: https://github.com/crossplane/crossplane/issues/5574
+[renovate-dashboard-runtime]: https://github.com/crossplane/crossplane-runtime/issues/710
+[renovate-workflow]: https://github.com/crossplane/crossplane/actions/workflows/renovate.yml
+[renovate-workflow-runtime]: https://github.com/crossplane/crossplane-runtime/actions/workflows/renovate.yml
 [GitHub milestone]: https://github.com/crossplane/crossplane/milestones
 [crossplane blog]: https://blog.crossplane.io
