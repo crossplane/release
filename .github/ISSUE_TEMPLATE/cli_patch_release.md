@@ -19,8 +19,10 @@ Please assign the release manager to the issue.
 This issue can be closed when we have completed the following steps (in order).  Please ensure all artifacts (PRs, workflow runs, Tweets, etc) are linked from this issue for posterity.
 
 - [ ] Confirm that Crossplane dependencies are up-to-date in the release branch. These dependencies should be updated routinely by Renovate, but may need a manual update if a CLI release is closely following a core release.
-- [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into `main`
-  - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+- [ ] Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+  - [ ] Security/critical dependency update PRs
+    - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
 - [ ] Run the [Tag workflow][tag-workflow] on the `release-X.Y` branch with the proper release version, `vX.Y.Z`. Message suggested, but not required: `Release vX.Y.Z`.
 - [ ] Run the [CI workflow][ci-workflow] on the release branch and verified that the tagged build version exists on the [cli.crossplane.io] `build` channel, e.g. `build/release-X.Y/vX.Y.Z/...` should contain all the relevant binaries.
 - [ ] (On the **Release** Branch) Run the [Promote workflow][promote-workflow] with version `vX.Y.Z` and channel `stable`, ticking the box for `This is a pre-release` if this patch is not for the most recent minor version. Then, verify:
@@ -43,4 +45,6 @@ This issue can be closed when we have completed the following steps (in order). 
 [promote-workflow]: https://github.com/crossplane/cli/actions/workflows/promote.yml
 [cli.crossplane.io]: https://cli.crossplane.io
 [tag-workflow]: https://github.com/crossplane/cli/actions/workflows/tag.yml
+[renovate-dashboard]: https://github.com/crossplane/cli/issues/46
+[renovate-workflow]: https://github.com/crossplane/cli/actions/workflows/renovate.yml
 [crossplane/docs]: https://github.com/crossplane/docs

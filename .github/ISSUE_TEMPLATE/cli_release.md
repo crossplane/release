@@ -22,8 +22,10 @@ This issue can be closed when we have completed the following steps (in order). 
 
 - [ ] Determine if any patch releases are needed in addition to this main release and open a [new patch release issue][new-patch-release-issue] for each.
 - [ ] Confirm that Crossplane dependencies are up-to-date in `main`. These dependencies should be updated routinely by Renovate, but may need a manual update if a CLI release is closely following a core release.
-- [ ] Confirm that all security/critical dependency update PRs from Renovate are merged into `main`
-  - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+- [ ] Confirm that all critical Renovate PRs are merged into `main`:
+  - [ ] Security/critical dependency update PRs
+    - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] The `lock file maintenance (main)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
 - [ ] Create the release branch using the [GitHub UI][create-branch].
 - [ ] (On the **Main** Branch) create and merge a PR to add the new release branch to the `baseBranches` list in `.github/renovate-base.json5`.
   - This **must** be done before creating tags below because of assumptions our CI/build process makes about tags and branches.
@@ -41,8 +43,10 @@ This issue can be closed when we have completed the following steps (in order). 
 
 ### Release
 
-- [ ] (On the **Release** Branch) Confirm that all security/critical dependency update PRs from Renovate are merged into `release-X.Y`:
-  - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+- [ ] (On the **Release** Branch) Confirm that all critical Renovate PRs are merged into `release-X.Y`:
+  - [ ] Security/critical dependency update PRs
+    - https://github.com/crossplane/cli/pulls?q=is%3Apr+is%3Aopen+label%3Aautomated
+  - [ ] The `lock file maintenance (release-X.Y)` PR. If it doesn't exist yet because it was rate-limited, tick its checkbox on the [Dependency Dashboard][renovate-dashboard] and run the [Renovate workflow][renovate-workflow] to force create it. If it's already open, tick its rebase checkbox and run the workflow so Renovate regenerates it with the latest versions.
 - [ ] (On the **Release** Branch) Run the [Tag workflow][tag-workflow] with the proper release version, `vX.Y.0`. Message suggested, but not required: `Release vX.Y.0`.
 - [ ] (On the **Release** Branch) Run the [CI workflow][ci-workflow] and verified that the tagged build version exists on the [cli.crossplane.io] `build` channel, e.g. `build/release-X.Y/vX.Y.0/...` should contain all the relevant binaries.
 - [ ] (On the **Release** Branch) Run the [Promote workflow][promote-workflow] with channel `stable` and verified that the tagged build version exists on the [cli.crossplane.io] `stable` channel at `stable/vX.Y.0/...`.
@@ -71,5 +75,7 @@ This issue can be closed when we have completed the following steps (in order). 
 [promote-workflow]: https://github.com/crossplane/cli/actions/workflows/promote.yml
 [cli.crossplane.io]: https://cli.crossplane.io
 [tag-workflow]: https://github.com/crossplane/cli/actions/workflows/tag.yml
+[renovate-dashboard]: https://github.com/crossplane/cli/issues/46
+[renovate-workflow]: https://github.com/crossplane/cli/actions/workflows/renovate.yml
 [crossplane/docs]: https://github.com/crossplane/docs
 [crossplane blog]: https://blog.crossplane.io
